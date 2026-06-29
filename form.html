@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input Elements</title>
+</head>
+
+<body>
+    <!-- 다양한 입력 요소  -->
+    <h3>Login Area</h3>
+    <form>
+        <label for="userId">ID: </label>
+        <input type="text" name="user-id" id="userId" required placeholder="Please enter your ID"> <br />
+        PW: <input type="password" name="user-pw" id="userPw" onfocus="checkId()" required
+            placeholder="Please enter your password">
+        <!-- submit button -->
+        <div>
+            <!-- <input type="Submit" /> -->
+            <button type="submit" onclick="checkId()">Login</button>
+        </div>
+    </form>
+
+    <p id="message" style="color: red;"></p>
+
+    <script>
+        function checkId() {
+            const idValue = document.getElementById("userId").value;
+            const message = document.getElementById("message");
+
+            if (idValue === "") {
+                message.textContent = "아이디를 먼저 입력하세요!";
+                document.getElementById("userId").focus(); // 아이디 칸으로 포커스 이동
+            } else {
+                message.textContent = "";
+            }
+        }
+    </script>
+
+    <form>
+        <h3>그외 입력 요소</h3>
+        <!-- check box -->
+        <h4> choose Hobby</h4>
+        <input id="soccer" type="checkbox" name="hobby" value="soccer" />
+        <label for="soccer">축구</label>
+        <input id="reals" type="checkbox" name="hobby" value="reals" />
+        <label for="reals">릴스</label>
+        <input id="book" type="checkbox" name="hobby" value="book" />
+        <label for="book">독서</label>
+        <input id="movie" type="checkbox" name="hobby" value="movie" />
+        <label for="movie">영화</label>
+    </form>
+
+    <!-- 라디오 버튼 name 값이 동일해야 하나의 그룹으로 인식-->
+    <h4>성별</h4>
+    <input id="male" type="radio" name="gender" value="male">
+    <label for="male">남성</label>
+    <input id="female" type="radio" name="gender" value="female">
+    <label for="female">여성</label>
+    <input id="other" type="radio" name="gender" value="other" checked>
+    <label for="other">응답하지 않음</label>
+
+    <!-- dropdown -->
+    <h4>Dropdown</h4>
+    <label for="food">Choose Food</label>
+    <select name="food" id="food">
+        <option value="" disabled selected>=Choose=</option>
+        <option value="pizza">Pizza</option>
+        <option value="pasta">Pasta</option>
+        <option value="hamberger">Hamberger</option>
+        <option value="chicken">Chicken</option>
+    </select>
+</body>
+
+</html>
