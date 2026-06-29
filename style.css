@@ -1,5 +1,19 @@
-@import url("reset.css");
+/* @import url("reset.css"); */
 
 img {
     width: 300px;
 }
+
+/* id 기준 */
+#list-title {
+    border: solid 1px brown;
+    background-color: beige;
+}
+
+
+/* class의 경우 .으로 시작 */
+.item {
+    color: blueviolet;
+}
+
+.mian-title {}
